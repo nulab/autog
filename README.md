@@ -1,6 +1,7 @@
 # autog
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/nulab/autog)](https://goreportcard.com/report/github.com/nulab/autog) ![Unit Tests](https://github.com/nulab/autog/actions/workflows/go.yml/badge.svg) [![Go Reference](https://pkg.go.dev/badge/github.com/nulab/autog.svg)](https://pkg.go.dev/github.com/nulab/autog)
+![Unit Tests](https://github.com/nulab/autog/actions/workflows/go.yml/badge.svg) 
+[![Go Reference](https://pkg.go.dev/badge/github.com/nulab/autog.svg)](https://pkg.go.dev/github.com/nulab/autog)
 
 
 autog (auto-graph) is an open-source Go library designed to automatically create hierarchical diagrams. 
@@ -10,8 +11,7 @@ autog takes a directed graph as input and calculates the X and Y coordinates of 
 However, it's essential to note that autog focuses on the layout computation and does not handle rendering. 
 The rendering step is delegated to the client application, which can choose the preferred output format.
 
-autog has been inspired by, and in essence is, a Go port of [Graphviz Dot](https://graphviz.org/docs/layouts/dot/) and [ELK (Eclipse Layout Kernel)](https://projects.eclipse.org/projects/modeling.elk). 
-Unlike many similar projects that only provide a frontend in their language of choice to Graphviz, autog implements the algorithms in pure Go.
+autog is inspired by, and in essence is, a Go port of [Graphviz Dot](https://graphviz.org/docs/layouts/dot/) and [ELK (Eclipse Layout Kernel)](https://projects.eclipse.org/projects/modeling.elk). Unlike many similar projects that only provide a frontend in their language of choice to Graphviz, autog implements the algorithms in pure Go.
 
 # Table of Contents
 - [Usage](#usage)
@@ -208,8 +208,8 @@ The web page is served at `localhost:8080`. The port can be configured by settin
 
 ## Status
 
-This project is being actively developed. It's still in version 0. 
-Please be aware that the public API and exported methods may undergo changes.
+This project is being actively developed, although the pace of change isn't fast. It was born as a learning/research project. With time it became good enough to be used in a production system; bug fixes and enhancements are continually being considered. However it does not (and probably never will) achieve full feature parity with Graphviz Dot.
+Please be aware that the public API is in version 0: even if we strive to avoid breaking changes, there is no currently no guarantee this won't ever occur.
 
 - Self-loops don't break the program any longer ([issue #23](https://github.com/nulab/autog/issues/23)) but are not supported. The final layout includes self-loop edges but those edges are not routed (`e.Points` is `nil`)
 
