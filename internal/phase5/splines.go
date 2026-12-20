@@ -5,26 +5,25 @@ import (
 
 	"github.com/nulab/autog/internal/geom"
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 func execSplines(g *graph.DGraph, routes []routableEdge) {
 	for _, e := range routes {
-		imonitor.Log("spline", e)
+		g.Log.Log("spline", e.String())
 
 		rects := buildRects(g, e)
 
 		for _, r := range rects {
-			imonitor.Log("rect", r)
+			g.Log.Log("rect", r.String())
 		}
 
 		start := geom.P{e.From.X + e.From.W/2, e.From.Y + e.From.H}
 		end := geom.P{e.To.X + e.To.W/2, e.To.Y}
 
-		imonitor.Log("shortest-start", start)
-		imonitor.Log("shortest-end", end)
+		g.Log.Log("shortest-start", start.String())
+		g.Log.Log("shortest-end", end.String())
 		for _, n := range e.ns {
-			imonitor.Log("route-node", n)
+			g.Log.Log("route-node", n.String())
 		}
 
 		path := geom.Shortest(start, end, rects)

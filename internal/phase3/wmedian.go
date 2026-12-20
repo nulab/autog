@@ -4,7 +4,6 @@ import (
 	"sort"
 
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 type initDirection uint8
@@ -59,7 +58,7 @@ func execWeightedMedian(g *graph.DGraph, params graph.Params) {
 		bestx, bestp = bestx_btm, bestpos_btm
 	}
 
-	imonitor.Log("crossings", bestx)
+	g.Log.Log("crossings", bestx)
 
 	// reset the best node positions using the saved bestp
 	for _, n := range g.Nodes {

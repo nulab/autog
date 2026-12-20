@@ -2,17 +2,16 @@ package phase5
 
 import (
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 func (alg Alg) Process(g *graph.DGraph, params graph.Params) {
-	imonitor.PrefixFor(alg)
+	g.Log.SetAlg(alg.Phase(), alg.String())
 
 	// currently self-loops are ignored, but it might make sense to route them here instead
 	// in that case, this code would have to account for graphs with a single node and a self-loop, e.g. N1 -> N1
 	// instead of short-circuit
 	if len(g.Nodes) == 1 {
-		imonitor.Log(imonitor.KeySkip, "not enough nodes")
+		g.Log.Skip("not enough nodes")
 		return
 	}
 

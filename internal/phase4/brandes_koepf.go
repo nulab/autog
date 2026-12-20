@@ -7,7 +7,6 @@ import (
 	"sort"
 
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 // todo: make sure this accounts for node sizes and ports.
@@ -123,7 +122,7 @@ func execBrandesKoepf(g *graph.DGraph, params graph.Params) {
 			}
 			if !changed {
 				// keep balanced layout
-				imonitor.Log("layout verification", "no viable layout, keep balanced")
+				g.Log.Log("layout verification", "no viable layout, keep balanced")
 			}
 		}
 	}
