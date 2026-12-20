@@ -13,9 +13,10 @@ func (list *EdgeList) Remove(e *Edge) {
 	if list == nil {
 		return
 	}
-	for i, f := range *list {
-		if f == e {
+	for i := 0; i < len(*list); i++ {
+		if (*list)[i] == e {
 			*list = append((*list)[:i], (*list)[i+1:]...)
+			i--
 		}
 	}
 }
