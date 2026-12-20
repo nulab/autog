@@ -2,12 +2,11 @@ package phase2
 
 import (
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 // Process runs this layering algorithm on the input graph. The graph must be acyclic.
 func (alg Alg) Process(g *graph.DGraph, params graph.Params) {
-	imonitor.PrefixFor(alg)
+	g.Log.SetAlg(alg.Phase(), alg.String())
 
 	if len(g.Nodes) == 1 {
 		// a single node defaults to layer zero

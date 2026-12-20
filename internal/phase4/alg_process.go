@@ -2,12 +2,11 @@ package phase4
 
 import (
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 // Process runs this positioning algorithm on the input graph. The graph nodes must be layered and ordered.
 func (alg Alg) Process(g *graph.DGraph, params graph.Params) {
-	imonitor.PrefixFor(alg)
+	g.Log.SetAlg(alg.Phase(), alg.String())
 
 	if len(g.Nodes) == 1 {
 		// the node defaults to position (0,0) and the layer is as large as the node itself

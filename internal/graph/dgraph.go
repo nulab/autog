@@ -8,6 +8,7 @@ type DGraph struct {
 	Nodes  []*Node
 	Edges  EdgeList
 	Layers []*Layer
+	Log    Log
 }
 
 func (g *DGraph) Populate(*DGraph) {
