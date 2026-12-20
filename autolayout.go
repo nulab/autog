@@ -5,7 +5,6 @@ import (
 
 	"github.com/nulab/autog/graph"
 	ig "github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 	"github.com/nulab/autog/internal/processor"
 	"github.com/nulab/autog/internal/processor/postprocessor"
 	"github.com/nulab/autog/internal/processor/preprocessor"
@@ -18,9 +17,6 @@ func Layout(source graph.Source, opts ...Option) graph.Layout {
 	for _, opt := range opts {
 		opt(&layoutOpts)
 	}
-
-	imonitor.Set(layoutOpts.monitor)
-	defer imonitor.Reset()
 
 	pipeline := []processor.P{
 		layoutOpts.p1, // cycle breaking
@@ -35,6 +31,10 @@ func Layout(source graph.Source, opts ...Option) graph.Layout {
 
 	if len(G.Nodes) == 0 {
 		return graph.Layout{}
+	}
+
+	if layoutOpts.logger != nil {
+		G.Log.SetLogger(layoutOpts.logger)
 	}
 
 	// record max node height while applying opts and use it to cap virtual node size

@@ -1,8 +1,9 @@
 package autog
 
 import (
+	"log/slog"
+
 	"github.com/nulab/autog/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 )
 
 func WithNonDeterministicGreedyCycleBreaker() Option {
@@ -57,9 +58,9 @@ func WithBrandesKoepfLayout(i int) Option {
 	}
 }
 
-func WithMonitor(monitor imonitor.Monitor) Option {
+func WithLogger(logger *slog.Logger) Option {
 	return func(o *options) {
-		o.monitor = monitor
+		o.logger = logger
 	}
 }
 

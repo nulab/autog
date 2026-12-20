@@ -1,7 +1,11 @@
 package autog
 
 import (
+	"bufio"
+	"bytes"
+	"encoding/json"
 	"fmt"
+	"log/slog"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -9,7 +13,6 @@ import (
 
 	"github.com/nulab/autog/graph"
 	ig "github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 	"github.com/nulab/autog/internal/phase4"
 )
 
@@ -263,17 +266,28 @@ func TestLayoutBugfix(t *testing.T) {
 		})
 
 		t.Run("wrong handling of fixed positions in wmedian", func(t *testing.T) {
-			c := make(chan any, 1)
+			buf := &bytes.Buffer{}
+			logger := slog.New(slog.NewJSONHandler(buf, nil))
+
 			assert.NotPanics(t, func() {
 				_ = Layout(
 					graph.EdgeSlice(dotAbstract),
 					WithPositioning(PositioningNoop),
 					WithEdgeRouting(EdgeRoutingNoop),
-					WithMonitor(imonitor.NewFilteredChan(c, imonitor.MatchAll(3, "wmedian", "crossings"))),
+					WithLogger(logger),
 				)
 			})
 
-			assert.Equal(t, 46, <-c)
+			entries := getLogEntries(buf)
+			found := false
+			for _, e := range entries {
+				if e["alg"] == "wmedian" && e["key"] == "crossings" {
+					found = true
+					assert.EqualValues(t, 46, e["val"])
+				}
+			}
+
+			assert.True(t, found, "log entry not found")
 		})
 
 		t.Run("layer index overflow in cross counting", func(t *testing.T) {
@@ -524,4 +538,17 @@ func TestNoRegression(t *testing.T) {
 				WithPositioning(phase4.BrandesKoepf))
 		})
 	})
+}
+
+func getLogEntries(buf *bytes.Buffer) []map[string]any {
+	var entries []map[string]any
+	scanner := bufio.NewScanner(buf)
+	for scanner.Scan() {
+		var entry map[string]any
+		if err := json.Unmarshal(scanner.Bytes(), &entry); err != nil {
+			panic(err)
+		}
+		entries = append(entries, entry)
+	}
+	return entries
 }
