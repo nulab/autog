@@ -1,8 +1,9 @@
 package autog
 
 import (
+	"log/slog"
+
 	"github.com/nulab/autog/internal/graph"
-	imonitor "github.com/nulab/autog/internal/monitor"
 	cbreaking "github.com/nulab/autog/internal/phase1"
 	layering "github.com/nulab/autog/internal/phase2"
 	ordering "github.com/nulab/autog/internal/phase3"
@@ -11,14 +12,14 @@ import (
 )
 
 type options struct {
-	p1      cbreaking.Alg
-	p2      layering.Alg
-	p3      ordering.Alg
-	p4      positioning.Alg
-	p5      routing.Alg
-	params  graph.Params
-	monitor imonitor.Monitor
-	output  output
+	p1     cbreaking.Alg
+	p2     layering.Alg
+	p3     ordering.Alg
+	p4     positioning.Alg
+	p5     routing.Alg
+	params graph.Params
+	logger *slog.Logger
+	output output
 }
 
 type output struct {
@@ -49,8 +50,8 @@ var defaultOptions = options{
 		NodeFixedH: 50.0,
 		NodeFixedW: 50.0,
 	},
-	monitor: nil,
-	output:  defaultOutputOptions,
+	logger: nil,
+	output: defaultOutputOptions,
 }
 
 var defaultOutputOptions = output{
