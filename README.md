@@ -25,6 +25,7 @@ autog is inspired by, and in essence is, a Go port of [Graphviz Dot](https://gra
   - [References](#references)
 - [Rendering](#rendering)
 - [Status](#status)
+- [AI Policy](#ai-policy)
 
 ## Usage
 
@@ -209,7 +210,11 @@ The web page is served at `localhost:8080`. The port can be configured by settin
 ## Status
 
 This project is being actively developed, although the pace of change isn't fast. It was born as a learning/research project. With time it became good enough to be used in a production system; bug fixes and enhancements are continually being considered. However it does not (and probably never will) achieve full feature parity with Graphviz Dot.
-Please be aware that the public API is in version 0: even if we strive to avoid breaking changes, there is no currently no guarantee this won't ever occur.
+Please be aware that the public API is in version 0: even if we strive to avoid breaking changes, there is currently no guarantee this won't ever occur.
+
+### Known issues
+
+Other than those reported in the project issues: 
 
 - Self-loops don't break the program any longer ([issue #23](https://github.com/nulab/autog/issues/23)) but are not supported. The final layout includes self-loop edges but those edges are not routed (`e.Points` is `nil`)
 
@@ -234,8 +239,15 @@ If you encounter a bug, please open a new issue and include at least the input g
 
 ## Authors
 
-* **[Gabriele V.](https://github.com/vibridi/)** - *Main contributor*
-* Currently, there are no other contributors
+* **[Gabriele V.](https://github.com/vibridi/)** - *Main author and contributor*
+
+See also [Contributors](https://github.com/nulab/autog/graphs/contributors)
+
+## AI Policy
+
+Please do not use AI to generate pull requests for this project. 
+
+Due to the specialized nature of this software, AI usually does a poor job at it. It just very likely that there are not enough examples of graph autolayout code in an AI training set. Furthermore, it's our experience that AI often introduces unneeded complexity; in a project that is already quite complex, keeping the code readable and as simple to understand as possible is just as important as not introducing new bugs. AI-generated pull requests, or any pull request whose contents cast reasonable doubts on its provenance, will be unceremoniously rejected, unless the size of the PR is so small that it's effectively indistinguishable from a human-generated PR. Please respect our time and do not ask us to review code that you do not understand.
 
 ## License
 
